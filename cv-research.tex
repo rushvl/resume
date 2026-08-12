@@ -17,15 +17,6 @@
   \resumeSubHeadingListStart
 
       \resumeProjectHeading
-          {\textbf{MNIST-CNN} $|$ \emph{Self Project}}{May'24-Jul'24}
-          \resumeItemListStart
-            \resumeItem{Designed a 2-layer Conv2D-MaxPool2D CNN with a dense softmax head in Keras for 28x28 grayscale MNIST digits}
-            \resumeItem{Trained on 60K images and validated on 10K unseen digits, comparing Keras against a TensorFlow implementation}
-            \resumeItem{Tuned convolutional filters and flattened dense layers, hitting 99.66\% train and 99.12\% test accuracy in Keras}
-            \resumeItem{Reproduced the same pipeline in raw TensorFlow, reaching 98.55\% test accuracy against the tuned Keras baseline}
-          \resumeItemListEnd
-
-      \resumeProjectHeading
           {\textbf{ResNet from Scratch} $|$ \emph{Self Project}}{May'24-Jul'24}
           \resumeItemListStart
             \resumeItem{Implemented ResNet-34 with residual skip connections in PyTorch to resolve vanishing gradients on CIFAR-10 images}
@@ -57,6 +48,14 @@
             \resumeItem{Outperformed baseline models using 143 reference submissions as training signals with double-confirmation filtering}
           \resumeItemListEnd
       \resumeProjectHeading
+          {\textbf{Flight Delay Prediction and Rescheduling} $|$ \emph{Open IIT'24}}{Nov'24}
+          \resumeItemListStart
+            \resumeItem{Processed 200K BTS flight records across the top 5 US airports to construct a delay prediction training dataset}
+            \resumeItem{Extracted four temporal and airport-specific features through EDA, removing 29.3K outliers via HDBSCAN clustering}
+            \resumeItem{Benchmarked multiple boosting algorithms after feature selection, with CatBoost reaching the highest test $R^2$ of 0.9183}
+            \resumeItem{Formulated rescheduling as a constrained optimization model in Gurobi, reducing average flight delays by 53.56\%}
+          \resumeItemListEnd
+      \resumeProjectHeading
           {\textbf{Mindflix} $|$ \emph{OpenSoft General Championship, Bronze Medal}}{Mar'24}
           \resumeItemListStart
             \resumeItem{Engineered a LLM orchestrated chatbot with Neo4j-backed dynamic question generation and mentor handoff routing}
@@ -74,7 +73,7 @@
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
      \textbf{Programming Languages}{: Python, C/C++, SQL (Postgres), JavaScript, TypeScript, HTML/CSS, MATLAB} \\
-     \textbf{Libraries and Frameworks}{: LangChain, TensorFlow, Keras, Hugging Face Transformers, XGBoost, OpenCV, Seaborn, pandas, NumPy, Matplotlib, scikit-learn, PyTorch} \\
+     \textbf{Libraries and Frameworks}{: LangChain, TensorFlow, Keras, Hugging Face Transformers, XGBoost, CatBoost, HDBSCAN, Gurobi, OpenCV, Seaborn, pandas, NumPy, Matplotlib, scikit-learn, PyTorch} \\
      \textbf{Tools and Technologies}{: Git, Gradle, Maven, Apache NiFi, Kafka, Airflow, Google Colab, Postman, Solidworks, MATLAB, LTSpice, PLECS}
     }}
  \end{itemize}
