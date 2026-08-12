@@ -1,6 +1,8 @@
 *
 !.gitignore
 !CLAUDE.md
+!README.md
+!RESUME_GUIDE.md
 !preamble.tex
 !cv-research.tex
 !cv-internship.tex

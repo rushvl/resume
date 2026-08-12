@@ -96,7 +96,9 @@ Both CVs use `\section{...}` blocks in this shape:
 `preamble.tex` includes `\pdfgentounicode=1` to ensure the PDFs are machine-readable by Applicant Tracking Systems. Preserve this when editing.
 
 ## Git Strategy
-`.gitignore` is an allowlist: everything is ignored except the tracked sources (`preamble.tex`, `shared/*.tex`, `cv-research.tex`, `cv-internship.tex`), the two generated PDFs, `.gitignore`, and `CLAUDE.md`. A new source file must be added to the allowlist or git will silently skip it. Regenerate both PDFs locally before committing if content changes.
+`.gitignore` is an allowlist: everything is ignored except the tracked sources (`preamble.tex`, `shared/*.tex`, `cv-research.tex`, `cv-internship.tex`), the two generated PDFs, `.gitignore`, `CLAUDE.md`, `README.md`, and `RESUME_GUIDE.md`. A new source file must be added to the allowlist or git will silently skip it. Regenerate both PDFs locally before committing if content changes.
+
+`README.md` covers repo mechanics for humans; `RESUME_GUIDE.md` covers bullet-writing conventions and which CV a project belongs on. Keep both in sync with this file when editing conventions.
 
 ## Verifying a Structural Change
 When changing `preamble.tex` or moving content between files without intending a visual change, confirm the output is untouched by building with deterministic PDF metadata and comparing hashes:
