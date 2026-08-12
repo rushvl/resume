@@ -1,5 +1,10 @@
 *
-!resume.tex
-!resume.pdf
 !.gitignore
 !CLAUDE.md
+!preamble.tex
+!cv-research.tex
+!cv-internship.tex
+!cv-research.pdf
+!cv-internship.pdf
+!shared/
+!shared/*.tex
