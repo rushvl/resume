@@ -25,39 +25,54 @@ This is a LaTeX-based resume template forked from [Jake Gutierrez's resume](http
 
 ## Build & Compilation
 
-**Compile to PDF:**
+**Compile both CVs to PDF:**
 ```bash
-latexmk -pdf resume.tex
+latexmk -pdf cv-research.tex cv-internship.tex
 ```
 
 Or if `latexmk` is not available:
 ```bash
-pdflatex resume.tex
+pdflatex cv-research.tex
+pdflatex cv-internship.tex
 ```
 
 **Clean auxiliary files:**
 ```bash
-latexmk -c resume.tex
+latexmk -c cv-research.tex cv-internship.tex
 # Or manually delete: .aux, .log, .out, .fls, .fdb_latexmk, .synctex.gz
 ```
 
 ## File Structure
 
-- **resume.tex** – Main LaTeX document. Contains all content and preamble configuration.
-- **resume.pdf** – Generated output (committed to git).
-- Auxiliary files (auto-generated on compile, excluded from git except .pdf).
+Two CV variants share one preamble and the content blocks that are identical
+across both. Divergent content (projects, skills, section order) lives inline
+in each variant.
+
+- **preamble.tex** – Packages, page geometry, section formatting, custom commands. Shared by both CVs; edit styling here only.
+- **shared/header.tex** – Name, phone, email, LinkedIn, GitHub.
+- **shared/education.tex** – Degree and CGPA.
+- **shared/coursework.tex** – Course lists.
+- **cv-research.tex** – Research CV. Projects ordered deep-learning-first.
+- **cv-internship.tex** – Internship CV. LLM/RAG work first, skills split out an "LLM and Retrieval" line.
+- **cv-research.pdf**, **cv-internship.pdf** – Generated output (committed to git).
+- Auxiliary files (auto-generated on compile, excluded from git except the two .pdf files).
 
 ## How to Customize
 
-### Basic Info (Header)
-Edit lines 116–120 to update name, phone, email, LinkedIn, and GitHub links.
+### Which file to edit
+- Name, contact, degree, CGPA, coursework → the matching file in `shared/`. Changes hit both CVs.
+- Fonts, margins, spacing, bullet commands → `preamble.tex`. Changes hit both CVs.
+- Projects, skills, section order → inline in `cv-research.tex` or `cv-internship.tex`. Changes hit one CV only.
+
+A variant drops a shared block by removing its `\input` line — no other change needed.
 
 ### Sections
-Resume uses four main sections:
-- **Education** (lines 124–132) – `\resumeSubheading{University}{Location}{Degree}{Dates}`
-- **Experience** (lines 136–179) – `\resumeSubheading` for positions, `\resumeItem` for bullets
-- **Projects** (lines 183–201) – `\resumeProjectHeading` and `\resumeItem` for descriptions
-- **Technical Skills** (lines 207–215) – Comma-separated lists by category
+Both CVs use `\section{...}` blocks in this shape:
+- **Education** – `\resumeSubheading{University}{CGPA}{Degree}{Dates}`
+- **Internships and Projects** – `\resumeProjectHeading` for the title/date row, `\resumeItem` for bullets
+- **Competition/Conference** – same commands as Projects
+- **Skills and Expertise** – comma-separated lists by category
+- **Coursework Information** – `$|$`-separated lists by category
 
 ### Custom Commands Reference
 - `\resumeSubheading{Title}{Date}{Company}{Location}` – Job/education header with two-column layout
@@ -67,13 +82,22 @@ Resume uses four main sections:
 - `\resumeProjectHeading{Title}{Date}` – Project header
 
 ### Font & Styling Options
-Lines 26–34 have commented font packages (Fira Sans, Roboto, Cormorant, Charter, etc.). Uncomment one to change the typeface.
+`preamble.tex` has commented font packages (Fira Sans, Roboto, Cormorant, Charter, etc.) under the FONT OPTIONS banner. Uncomment one to change the typeface for both CVs.
 
 ### Layout Adjustments
-Lines 43–48 contain commented margin/spacing tweaks. Uncomment and modify values to adjust page layout.
+`preamble.tex` contains commented margin/spacing tweaks under "Adjust margins". Uncomment and modify values to adjust page layout for both CVs.
 
 ## ATS Compatibility
-The template includes `\pdfgentounicode=1` (line 62) to ensure the PDF is machine-readable by Applicant Tracking Systems. Preserve this when editing.
+`preamble.tex` includes `\pdfgentounicode=1` to ensure the PDFs are machine-readable by Applicant Tracking Systems. Preserve this when editing.
 
 ## Git Strategy
-Only resume.tex and resume.pdf are tracked. Regenerate resume.pdf locally before committing if content changes.
+`.gitignore` is an allowlist: everything is ignored except the tracked sources (`preamble.tex`, `shared/*.tex`, `cv-research.tex`, `cv-internship.tex`), the two generated PDFs, `.gitignore`, and `CLAUDE.md`. A new source file must be added to the allowlist or git will silently skip it. Regenerate both PDFs locally before committing if content changes.
+
+## Verifying a Structural Change
+When changing `preamble.tex` or moving content between files without intending a visual change, confirm the output is untouched by building with deterministic PDF metadata and comparing hashes:
+
+```bash
+pdflatex -jobname=check "\pdfinfoomitdate=1 \pdfsuppressptexinfo=-1 \pdftrailerid{} \input{cv-research.tex}"
+```
+
+Build before and after, hash both `check.pdf` files. Identical hashes mean the restructure was purely mechanical. (`\pdfvariable` does not exist in pdfTeX — that primitive is LuaTeX-only.)

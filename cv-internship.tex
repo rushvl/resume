@@ -1,0 +1,90 @@
+%-------------------------------------------
+% INTERNSHIP CV  (LLM / RAG / applied-systems oriented)
+% Build: latexmk -pdf cv-internship.tex
+%
+% TODO -- content gaps to fill before sending this out:
+%   - An agentic / tool-use project (function calling, multi-step planning).
+%   - Retrieval evaluation numbers (chunking strategy, reranking, hit-rate@k).
+%   - A deployment story stronger than Flask (containerisation, latency, load).
+%   - Anything with real users, real traffic, or a public benchmark placing.
+%-------------------------------------------
+
+\input{preamble}
+
+\begin{document}
+
+\input{shared/header}
+
+\input{shared/education}
+
+
+%-----------INTERNSHIPS AND PROJECTS-----------
+\section{Internships and Projects}
+  \resumeSubHeadingListStart
+
+      \resumeProjectHeading
+          {\textbf{MediBot} $|$ \emph{Self Project}}{Dec'26-Jan'26}
+          \resumeItemListStart
+            \resumeItem{Built a RAG-powered medical diagnosis chatbot leveraging Mistral-7B-Instruct for context-aware query responses}
+            \resumeItem{Generated 384-dim vector embeddings for 1700+ entries via Hugging Face sentence-transformers, indexed in Pinecone}
+            \resumeItem{Orchestrated LangChain retrieval at k=3 with session-aware tracking, backed by a Flask API for end-to-end inference}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Mindflix} $|$ \emph{OpenSoft General Championship, Bronze Medal}}{Mar'24}
+          \resumeItemListStart
+            \resumeItem{Engineered a LLM orchestrated chatbot with Neo4j-backed dynamic question generation and mentor handoff routing}
+            \resumeItem{Built a temporal decay scoring algorithm using double exponential smoothing to weight recent Vibemeter responses}
+            \resumeItem{Derived AHP-validated dataset weights via eigenvalue decomposition, enforcing a consistency ratio $< 0.1$}
+            \resumeItem{Trained a two-stage RandomForestRegressor on BayesianRidge-imputed features to predict employee emotional state}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{ResNet from Scratch} $|$ \emph{Self Project}}{May'24-Jul'24}
+          \resumeItemListStart
+            \resumeItem{Implemented ResNet-34 with residual skip connections in PyTorch to resolve vanishing gradients on CIFAR-10 images}
+            \resumeItem{Engineered custom nn.Module residual blocks handling channel downsampling across 34 stacked convolutional layers}
+            \resumeItem{Optimized GPU memory by clearing cache between batches, reaching 82.87\% accuracy across 10K CIFAR-10 images}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{MNIST-CNN} $|$ \emph{Self Project}}{May'24-Jul'24}
+          \resumeItemListStart
+            \resumeItem{Designed a 2-layer Conv2D-MaxPool2D CNN with a dense softmax head in Keras for 28x28 grayscale MNIST digits}
+            \resumeItem{Tuned convolutional filters and flattened dense layers, hitting 99.66\% train and 99.12\% test accuracy in Keras}
+          \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+
+%-----------COMPETITION/CONFERENCE-----------
+\section{Competition/Conference}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{Stellar Classification} $|$ \emph{Kaggle Competition}}{Dec'25-Jan'26}
+          \resumeItemListStart
+            \resumeItem{Ensembled 8 probability sources via weighted averaging, achieving 99.98\% validation agreement on 100K+ stars}
+            \resumeItem{Improved balanced accuracy to 0.97244 via 17 label flips strictly confirmed by both ridge and probability ensembles}
+            \resumeItem{Engineered ridge-guided flip ranking across 48 model variants to flag high-confidence label corrections in the dataset}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+
+%
+%-----------SKILLS AND EXPERTISE-----------
+\section{Skills and Expertise}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Programming Languages}{: Python, C/C++, SQL (Postgres), TypeScript, JavaScript, HTML/CSS, MATLAB} \\
+     \textbf{LLM and Retrieval}{: LangChain, Hugging Face Transformers, sentence-transformers, Pinecone, Mistral-7B-Instruct, Neo4j} \\
+     \textbf{Libraries and Frameworks}{: PyTorch, TensorFlow, Keras, scikit-learn, XGBoost, OpenCV, pandas, NumPy, Matplotlib, Seaborn, Flask} \\
+     \textbf{Tools and Technologies}{: Git, Kafka, Airflow, Apache NiFi, Postman, Gradle, Maven, Google Colab}
+    }}
+ \end{itemize}
+
+
+\input{shared/coursework}
+
+
+%-------------------------------------------
+\end{document}
