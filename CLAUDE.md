@@ -52,8 +52,13 @@ in each variant.
 - **shared/header.tex** – Name, phone, email, LinkedIn, GitHub.
 - **shared/education.tex** – Degree and CGPA.
 - **shared/coursework.tex** – Course lists.
-- **cv-research.tex** – Research CV. Projects ordered deep-learning-first.
-- **cv-internship.tex** – Internship CV. LLM/RAG work first, skills split out an "LLM and Retrieval" line.
+- **cv-research.tex** – For **AI research internships**. Deep-learning and modelling work only.
+- **cv-internship.tex** – For **corporate / startup internships**. Shipped LLM systems, industry experience, competitive placements.
+
+The two variants target different audiences and are curated independently.
+A project belonging on one is not evidence it belongs on the other, and a
+project missing from one is usually a deliberate cut, not an oversight —
+do not "sync" content between them or flag one as out of date.
 - **cv-research.pdf**, **cv-internship.pdf** – Generated output (committed to git).
 - Auxiliary files (auto-generated on compile, excluded from git except the two .pdf files).
 
