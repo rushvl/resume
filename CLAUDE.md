@@ -12,6 +12,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 **Date Format:**
 Use 3-letter month abbreviations and 2-digit years with format: `Mon'YY-Mon'YY` (e.g., `Jul'23-Jun'28`). Do not use full month names or 4-digit years.
 
+**CV Bullet Generation:**
+When asked to generate CV/resume bullet points for something (a project, role, achievement):
+- 3-4 bullets max, one line each.
+- 110-120 characters per line, including spaces and punctuation.
+- Lead each bullet with a strong, relevant action word — do not repeat the same action word across bullets.
+- Keep it tech-heavy and impactful; use filler words only when needed to fill the line length.
+
 ## Project Overview
 
 This is a LaTeX-based resume template forked from [Jake Gutierrez's resume](https://github.com/jakegut/resume). It generates a professional PDF resume with customizable sections for education, experience, projects, and technical skills.
