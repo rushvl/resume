@@ -39,6 +39,32 @@ Clean aux files:
 latexmk -c cv-research.tex cv-internship.tex
 ```
 
+## Publish to Google Drive
+
+**Actions → Publish CV to Google Drive → Run workflow** publishes the research
+CV PDF committed to `master`. A push to `master` that changes `cv-research.pdf`
+also runs the workflow. It updates the existing Drive file when the PDF bytes
+change and preserves the share link.
+
+1. Enable the Google Drive API in a Google Cloud project. Create a web OAuth
+   client with `https://developers.google.com/oauthplayground` as an authorized
+   redirect URI. For a long-lived refresh token, use an Internal app or put an
+   External app in Production before authorizing. External apps in Testing
+   issue Drive refresh tokens that expire after seven days.
+   [Google OAuth setup](https://developers.google.com/identity/protocols/oauth2/web-server)
+2. In [OAuth Playground](https://developers.google.com/oauthplayground/), turn on
+   **Use your own OAuth credentials**, enter the client ID and secret, and set
+   **Access type** to **Offline**. Authorize `https://www.googleapis.com/auth/drive.file`
+   and exchange the code for tokens. Save the client ID, client secret, and
+   refresh token as `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and
+   `GOOGLE_REFRESH_TOKEN` under **Settings → Secrets and variables → Actions**.
+3. Open the existing Drive PDF in [Google Picker](https://developers.google.com/workspace/drive/picker/guides/overview)
+   using the same Cloud project and OAuth client to grant that client access
+   to the file under `drive.file`.
+4. Under **Settings → Secrets and variables → Actions → Variables**, set
+   `RESEARCH_DRIVE_FILE_ID` to the ID of the existing research CV PDF. Run the
+   workflow manually on `master` to verify access.
+
 ## Editing
 
 - Contact info, degree, CGPA, coursework -> matching file in `shared/`.
@@ -60,10 +86,8 @@ project belongs on, see [RESUME_GUIDE.md](RESUME_GUIDE.md).
 
 ## Git
 
-`.gitignore` is an allowlist -- everything is ignored except tracked
-sources, the two PDFs, `.gitignore`, `CLAUDE.md`, `README.md`, and
-`RESUME_GUIDE.md`. A new source file must be added to the allowlist or git
-silently skips it. Regenerate both PDFs before committing content changes.
+`.gitignore` is an allowlist. Add new files to the allowlist before tracking
+them. Regenerate both PDFs before committing content changes.
 
 ## Notes
 

@@ -11,3 +11,6 @@
 !cv-internship.pdf
 !shared/
 !shared/*.tex
+!.github/
+!.github/workflows/
+!.github/workflows/publish-cv.yml
