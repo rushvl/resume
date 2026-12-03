@@ -40,6 +40,24 @@ jobs:
           : "${GOOGLE_CLIENT_SECRET:?Set the GOOGLE_CLIENT_SECRET secret}"
           : "${GOOGLE_REFRESH_TOKEN:?Set the GOOGLE_REFRESH_TOKEN secret}"
 
+          for credential in GOOGLE_CLIENT_ID GOOGLE_CLIENT_SECRET GOOGLE_REFRESH_TOKEN; do
+            value=${!credential}
+            if [[ "$value" =~ ^[[:space:]]*([^[:space:]]+)[[:space:]]*$ ]]; then
+              printf -v "$credential" '%s' "${BASH_REMATCH[1]}"
+            else
+              echo "$credential contains whitespace inside the value. Copy the single credential field again." >&2
+              exit 1
+            fi
+          done
+          if [[ "$GOOGLE_CLIENT_ID" != *.apps.googleusercontent.com ]]; then
+            echo 'GOOGLE_CLIENT_ID should contain the full Google web client ID.' >&2
+            exit 1
+          fi
+          if [[ "$GOOGLE_REFRESH_TOKEN" == ya29.* || "$GOOGLE_REFRESH_TOKEN" == 4/* ]]; then
+            echo 'GOOGLE_REFRESH_TOKEN contains an access token or authorization code. Copy the Refresh token field from Step 2.' >&2
+            exit 1
+          fi
+
           if ! token_response=$(curl --fail-with-body --silent --show-error \
             --data-urlencode "client_id=$GOOGLE_CLIENT_ID" \
             --data-urlencode "client_secret=$GOOGLE_CLIENT_SECRET" \
@@ -47,6 +65,12 @@ jobs:
             --data-urlencode 'grant_type=refresh_token' \
             https://oauth2.googleapis.com/token); then
             case $(jq -r '.error // empty' <<< "$token_response" 2>/dev/null) in
+              unauthorized_client)
+                echo 'Google returned unauthorized_client. Check that the refresh token was issued to the client configured in GitHub.' >&2
+                ;;
+              deleted_client)
+                echo 'Google returned deleted_client. Configure an active OAuth client and a refresh token issued to it.' >&2
+                ;;
               invalid_client)
                 echo 'Google OAuth rejected the client (invalid_client). Check that GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET match the same active client in Google Cloud.' >&2
                 ;;
