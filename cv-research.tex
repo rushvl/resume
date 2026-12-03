@@ -17,36 +17,47 @@
   \resumeSubHeadingListStart
 
       \resumeProjectHeading
-          {\textbf{ResNet from Scratch} $|$ \emph{Self Project}}{May'24-Jul'24}
+          {\textbf{Structured State Space Models (S4)} $|$ \emph{Self Project}}{Oct'26-Nov'26}
           \resumeItemListStart
-            \resumeItem{Implemented ResNet-34 with residual skip connections in PyTorch to resolve vanishing gradients on CIFAR-10 images}
-            \resumeItem{Engineered custom nn.Module residual blocks handling channel downsampling across 34 stacked convolutional layers}
-            \resumeItem{Trained via SGD with 0.01 learning rate and 0.9 momentum across 20 epochs on a 90/10 train-validation image split}
-            \resumeItem{Optimized GPU memory by clearing cache between batches, reaching 82.87\% accuracy across 10K CIFAR-10 images}
+            \resumeItem{Implemented a JAX/Flax S4 layer with FFT-based causal convolution for training and cached recurrence for decoding}
+            \resumeItem{Computed S4 kernels via Cauchy products and inverse FFTs using a rank-1 correction to the HiPPO state matrix}
+            \resumeItem{Verified convolutional and recurrent outputs on 16-step inputs at absolute and relative tolerances of 1e-4}
+            \resumeItem{Trained a 10-class S4 model using 8 kHz audio from the Free Spoken Digit Dataset, which contains 3,000 recordings}
           \resumeItemListEnd
 
       \resumeProjectHeading
-          {\textbf{MediBot} $|$ \emph{Self Project}}{Dec'26-Jan'26}
+          {\textbf{GPT-2 (124M) Reproduction} $|$ \emph{Self Project}}{Sep'26-Oct'26}
           \resumeItemListStart
-            \resumeItem{Built a RAG-powered medical diagnosis chatbot leveraging Mistral-7B-Instruct for context-aware query responses}
-            \resumeItem{Generated 384-dim vector embeddings for 1700+ entries via Hugging Face sentence-transformers, indexed in Pinecone}
-            \resumeItem{Orchestrated LangChain retrieval at k=3 with session-aware tracking, backed by a Flask API for end-to-end inference}
+            \resumeItem{Implemented GPT-2 (124M) in PyTorch with 12 decoder blocks, causal multi-head attention, and tied embeddings}
+            \resumeItem{Pretrained from random initialization on sharded FineWeb-Edu tokens with AdamW and cosine learning rate decay}
+            \resumeItem{Configured PyTorch distributed training with BF16 mixed precision and gradient accumulation across microbatches}
+            \resumeItem{Measured held-out next-token loss and HellaSwag accuracy using length-normalized scores for each completion}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Denoising Diffusion Probabilistic Model (DDPM)} $|$ \emph{Self Project}}{Feb'26-Mar'26}
+          \resumeItemListStart
+            \resumeItem{Implemented a PyTorch DDPM with a residual U-Net, sinusoidal time embeddings, and 4-head attention to denoise}
+            \resumeItem{Built a 200-step linear variance schedule and computed forward noising coefficients and reverse posterior variance}
+            \resumeItem{Trained the U-Net for 5 epochs on 60,000 Fashion-MNIST images using Huber noise-prediction loss and Adam at 1e-3}
+            \resumeItem{Generated 64 grayscale images from Gaussian noise and visualized intermediate denoising states at 28x28 resolution}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Physics-Informed Neural Network for a Damped Oscillator} $|$ \emph{Self Project}}{Oct'25-Nov'25}
+          \resumeItemListStart
+            \resumeItem{Implemented a PyTorch PINN with three 32-unit tanh layers to model the displacement of an underdamped oscillator}
+            \resumeItem{Computed velocity and acceleration via PyTorch autograd to form the residual of the second-order oscillator ODE}
+            \resumeItem{Trained on 10 synthetic observations and 30 ODE collocation points over 20,000 Adam updates with a weighted loss}
+            \resumeItem{Compared PINN and data-only predictions with the closed-form solution on a 500-point grid to assess extrapolation}
           \resumeItemListEnd
 
   \resumeSubHeadingListEnd
 
 
-%-----------COMPETITION/CONFERENCE-----------
-\section{Competition/Conference}
+%-----------COMPETITION-----------
+\section{Competition}
     \resumeSubHeadingListStart
-      \resumeProjectHeading
-          {\textbf{Stellar Classification} $|$ \emph{Kaggle Competition}}{Dec'25-Jan'26}
-          \resumeItemListStart
-            \resumeItem{Ensembled 8 probability sources via weighted averaging, achieving 99.98\% validation agreement on 100K+ stars}
-            \resumeItem{Engineered ridge-guided flip ranking across 48 model variants to flag high-confidence label corrections in the dataset}
-            \resumeItem{Improved balanced accuracy to 0.97244 via 17 label flips strictly confirmed by both ridge and probability ensembles}
-            \resumeItem{Outperformed baseline models using 143 reference submissions as training signals with double-confirmation filtering}
-          \resumeItemListEnd
       \resumeProjectHeading
           {\textbf{Flight Delay Prediction and Rescheduling} $|$ \emph{Open IIT'24}}{Nov'24}
           \resumeItemListStart
@@ -54,14 +65,6 @@
             \resumeItem{Extracted four temporal and airport-specific features through EDA, removing 29.3K outliers via HDBSCAN}
             \resumeItem{Benchmarked boosting algorithms after feature selection, with CatBoost reaching the highest test $R^2$ of 0.9183}
             \resumeItem{Formulated rescheduling as a constrained optimization model in Gurobi, reducing average flight delays by 53.56\%}
-          \resumeItemListEnd
-      \resumeProjectHeading
-          {\textbf{Mindflix} $|$ \emph{OpenSoft General Championship, Bronze Medal}}{Mar'24}
-          \resumeItemListStart
-            \resumeItem{Engineered a LLM orchestrated chatbot with Neo4j-backed dynamic question generation and mentor handoff routing}
-            \resumeItem{Derived AHP-validated dataset weights via eigenvalue decomposition, enforcing a consistency ratio $< 0.1$}
-            \resumeItem{Built a temporal decay scoring algorithm using double exponential smoothing to weight recent Vibemeter responses}
-            \resumeItem{Trained a two-stage RandomForestRegressor on BayesianRidge-imputed features to predict employee emotional state}
           \resumeItemListEnd
     \resumeSubHeadingListEnd
 
